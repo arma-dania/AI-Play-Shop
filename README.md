@@ -6,7 +6,7 @@ Opgavekatalog til AI-eftermiddagen for undervisere på Markedsføringsøkonom og
 
 ## Brug
 
-Åbn `index.html` i en browser. Siden er én selvstændig fil uden byggetrin; den henter kun skrifttyper fra Google Fonts.
+Åbn `index.html` i en browser. Siden er én selvstændig fil uden byggetrin; den henter kun skrifttyper fra Google Fonts. Favicon og iPad-ikon ligger i `assets/`.
 
 Facilitatorens tjekliste huskes kun i den enkeltes browser (localStorage).
 
