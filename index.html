@@ -52,9 +52,7 @@ h1{font-size:clamp(2.6rem,11vw,6rem);line-height:.92;text-transform:uppercase}
 .stempel{display:inline-flex;border:2px solid var(--fg);font-family:var(--mono);font-size:.85rem;font-weight:700;justify-self:start;flex-wrap:wrap}
 .stempel span{padding:6px 10px;border-right:2px solid var(--fg)}
 .stempel span:last-child{border-right:0;background:var(--accent);color:var(--on-accent)}
-.lead{color:var(--muted);margin:0;font-size:1.05rem;padding:0;list-style:none;display:grid;gap:6px}
-.lead li{position:relative;padding-left:22px;text-wrap:pretty}
-.lead li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--accent)}
+.lead{color:var(--muted);margin:0;font-size:1.05rem;text-wrap:pretty}
 .lead button{all:unset;cursor:pointer;font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .lead button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .frame-ud{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
@@ -208,7 +206,7 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
     <div class="kat-linje"><span>Katalog nr. 1 · AI-formiddag</span><span>Markedsføringsøkonom og Serviceøkonom · Dania</span></div>
     <h1>AI play shop</h1>
     <div class="stempel"><span id="antalVarer">18 opgaver</span><span>3 niveauer</span></div>
-    <ul class="lead" id="lead"></ul>
+    <p class="lead" id="lead"></p>
   </div>
 </header></div>
 
@@ -466,7 +464,7 @@ function gem(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const PIL=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
 
 $("#antalVarer").textContent=`${OPGAVER.length} opgaver`;
-$("#lead").innerHTML=`<li>Har du din egen opgave med, så start med den og de fire trin under <button data-gaa-ferc>FERC</button> i menuen. Kom tilbage hertil, når du vil prøve noget nyt.</li>`;
+$("#lead").innerHTML=`Har du din egen opgave med, så start med den og de fire trin under <button data-gaa-ferc>FERC</button> i menuen. Kom tilbage hertil, når du vil prøve noget nyt.`;
 $("#hylderOversigt").innerHTML=NIVEAUER.map(n=>`<div style="--hc:${FARVE[n.n][0]}"><b>${n.n}</b><span><strong>${esc(n.navn)}</strong>: til dig, der ${esc(n.til)}</span><small>${esc(n.tid)} · ${esc(n.output)}</small></div>`).join("")+
   `<p style="margin:6px 0 0;font-size:.9rem">Start på det niveau, hvor du er tryg, og gå et niveau op, når du er færdig. Ret startprompten til dit eget fag, og bed AI om at forbedre resultatet mindst to gange.</p>`;
 $("#regler").innerHTML=SPILLEREGLER.map(r=>`<li>${esc(r)}</li>`).join("");
