@@ -151,7 +151,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .afrunding{margin:40px 0 30px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:860px){.afrunding{grid-template-columns:1fr 1fr}}
-@media (min-width:1060px){.afrunding{grid-template-columns:1fr 1fr 1fr}}
 .afrunding .boks p{margin:0 0 10px}
 .tjek{list-style:none;padding:0!important}
 .tjek li{display:flex;gap:10px;align-items:flex-start}
@@ -192,11 +191,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ferc-fase h4 b{font-family:var(--display);font-size:1.25rem;color:var(--hc)}
 .ferc-fase h4 small{font-weight:500;color:var(--muted)}
 .selv{font-size:.92rem;background:var(--hl);padding:8px 12px;margin:0}
-.program{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.program li{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:2px 10px}
-.program b{font-family:var(--mono);color:var(--accent);grid-row:span 2}
-.program span{font-weight:700}
-.program small{color:var(--muted);font-size:.88rem}
 footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -204,7 +198,7 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 <body>
 <div class="wrap"><header class="top">
   <div class="katalog-hoved">
-    <div class="kat-linje"><span>Katalog nr. 1 · AI-eftermiddag</span><span>Markedsføringsøkonom og Serviceøkonom · Dania</span></div>
+    <div class="kat-linje"><span>Katalog nr. 1 · AI-formiddag</span><span>Markedsføringsøkonom og Serviceøkonom · Dania</span></div>
     <h1>AI play shop</h1>
     <div class="stempel"><span id="antalVarer">18 opgaver</span><span>3 niveauer</span></div>
     <p class="lead" id="lead"></p>
@@ -236,7 +230,6 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
     <div class="boks"><h2>Afrunding</h2>
       <p>De sidste 20 minutter er en fælles Commit-runde: hver deler én ting, de tager med, og én prompt, der virkede, på højst 2 minutter. De bedste prompts samles i et fælles dokument.</p>
       <ul id="opsamling"></ul></div>
-    <div class="boks"><h2>Forslag til programmet (ca. 3 timer)</h2><ol class="program" id="program"></ol></div>
     <div class="boks"><h2>Facilitatorens tjekliste</h2><ul class="tjek" id="tjekliste"></ul></div>
   </section>
   <footer>Bygget på opgavebanken "AI-eftermiddag: Opgavebank i tre niveauer". Tjeklisten huskes kun i din egen browser.</footer>
@@ -435,13 +428,6 @@ const FERC = {
          R:{p:"Jeg vælger sættet med […]. Konsekvensen af valg [2b] er fagligt urimelig, fordi […]. Justér nøgletallene, så […], og byg siden om."},
          C:{s:"Spil mindst tre veje igennem, og skriv feedbackteksten til slutskærmen med dine egne ord."}}
 };
-const PROGRAM = [
-  ["0:00","20 min","Intro til FERC","Hvorfor flere runder med AI, og hvorfor beslutningen bliver hos dig."],
-  ["0:20","60 min","Din egen opgave","Gå de fire trin igennem med den opgave, du har med."],
-  ["1:20","15 min","Pause",""],
-  ["1:35","60 min","Opgaver fra kataloget","Vælg niveau. Nye kan nøjes med startprompten; erfarne går videre med FERC."],
-  ["2:35","20 min","Fælles Commit-runde","Hver deler én ting, de tager med, på højst 2 minutter."]
-];
 
 const SPILLEREGLER = [
   "Brug aldrig navne, CPR-numre, karakterer eller besvarelser fra rigtige studerende. Lav fiktive eksempler i stedet.",
@@ -486,7 +472,6 @@ $("#opsamling").innerHTML=OPSAMLING.map(r=>`<li>${esc(r)}</li>`).join("");
 $("#fgFlow").innerHTML=FERC_FASER.map((f,i)=>`<div class="fase"><span class="bog" aria-hidden="true">${f.k}</span><h3>${esc(f.navn)} <small>${esc(f.da)}</small></h3><p>${esc(f.goer)}</p><div class="prompt">${esc(f.p)}</div><button class="btn" data-fkopi="guide:${i}" aria-label="Kopiér prompten til ${esc(f.navn)}">Kopiér prompt</button></div>`).join("")+
   `<div class="loekke"><span aria-hidden="true">↺</span>Gentag Explore og Refine, til du kan pege på den version, du vil stå inde for.</div>`;
 $("#fgNote").textContent=FERC_FASER[3].note;
-$("#program").innerHTML=PROGRAM.map(([t,v,n,b])=>`<li><b>${t}</b><span>${esc(n)} · ${esc(v)}</span>${b?`<small>${esc(b)}</small>`:"<small></small>"}</li>`).join("");
 let tjek=hent("aiplayshop-a.tjek",[]);
 $("#tjekliste").innerHTML=TJEKLISTE.map((t,i)=>`<li><input type="checkbox" id="tj${i}" ${tjek.includes(i)?"checked":""}><label for="tj${i}">${esc(t)}</label></li>`).join("");
 $("#tjekliste").addEventListener("change",e=>{const i=+e.target.id.slice(2);tjek=e.target.checked?[...new Set([...tjek,i])]:tjek.filter(x=>x!==i);gem("aiplayshop-a.tjek",tjek);});

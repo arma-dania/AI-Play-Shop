@@ -1,6 +1,6 @@
 # AI play shop
 
-Opgavekatalog til AI-eftermiddagen for undervisere på Markedsføringsøkonom og Serviceøkonom, Dania.
+Opgavekatalog til AI-formiddagen for undervisere på Markedsføringsøkonom og Serviceøkonom, Dania.
 
 18 opgaver på tre niveauer (Kom godt i gang, Øvet, Avanceret). Hver opgave har mål, trin, en startprompt, der kan kopieres, og forslag til, hvor man går videre.
 
