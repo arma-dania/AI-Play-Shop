@@ -45,14 +45,25 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Hoved */
-header.top{padding-block:28px 10px}
+header.top{padding-block:28px 28px}
 .katalog-hoved{display:grid;gap:14px;border-top:6px solid var(--fg);padding-top:14px}
 .kat-linje{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-family:var(--mono);font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 h1{font-size:clamp(2.6rem,11vw,6rem);line-height:.92;text-transform:uppercase}
 .stempel{display:inline-flex;border:2px solid var(--fg);font-family:var(--mono);font-size:.85rem;font-weight:700;justify-self:start;flex-wrap:wrap}
 .stempel span{padding:6px 10px;border-right:2px solid var(--fg)}
 .stempel span:last-child{border-right:0;background:var(--accent);color:var(--on-accent)}
-.lead{max-width:62ch;color:var(--muted);margin:0;font-size:1.05rem}
+.lead{color:var(--muted);margin:0;font-size:1.05rem;text-wrap:pretty}
+.lead button{all:unset;cursor:pointer;font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.lead button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.frame-ud{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.frame-ud summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.frame-ud summary::-webkit-details-marker{display:none}
+.frame-ud summary::before{content:"+";font-family:var(--mono);color:var(--accent);width:1ch}
+.frame-ud[open] summary::before{content:"–"}
+.frame-ud p,.frame-ud ol{margin:8px 0 0;font-size:.9rem}
+.frame-ud ol{padding-left:1.2em;display:grid;gap:4px}
+.frame-ud .prompt{font-size:.85rem;padding:10px;margin-top:8px;border-color:var(--accent)}
+.frame-ud button.link{border:0;background:none;padding:0;text-decoration:underline;font-weight:700;font-size:inherit}
 
 /* Filterbar */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -71,7 +82,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .boks{background:var(--surface);border:1.5px solid var(--fg);padding:18px;min-width:0}
 .boks h2{font-size:1.15rem;margin-bottom:10px}
 .boks ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
-.hylder-oversigt{display:grid;gap:10px}
+.hylder-oversigt{display:grid;gap:16px}
 .hylder-oversigt div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
 .hylder-oversigt b{grid-row:span 2;font-family:var(--display);font-size:.95rem;padding:3px 9px;background:var(--hc);color:var(--bg)}
 .hylder-oversigt span{font-size:.92rem}
@@ -83,7 +94,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rkmf span{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere;hyphens:auto}
 
 /* Hylder */
-.hylde{margin:40px 0 0}
+.hylde{margin:72px 0 0}
 .hylde-top{border-top:2px solid var(--fg);padding-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;margin-bottom:12px}
 .hylde-top .stortal{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(3rem,10vw,5rem);line-height:.85;color:var(--hc);grid-row:span 3}
 .hylde-top h2{font-size:clamp(1.5rem,4vw,2rem)}
@@ -204,11 +215,11 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 </nav>
 
 <main class="wrap">
-  <section class="ferc-guide" id="egen-opgave" aria-labelledby="fgTitel">
+  <section class="ferc-guide" id="egen-opgave" aria-labelledby="fgTitel" hidden>
     <div class="fg-hoved">
       <span class="etiket" style="color:var(--accent)">Start her · din egen opgave</span>
       <h2 id="fgTitel">Arbejd med AI i fire trin: FERC</h2>
-      <p>FERC står for Frame, Explore, Refine og Commit. Modellen er udviklet ved Center for Hybrid Intelligence på Aarhus Universitet. Pointen er, at du sætter målet, vurderer og beslutter, mens AI'en kommer med forslag. Tag den opgave, du har med, og gå trinene igennem. Kopiér prompten, og ret det i [klammer] til.</p>
+      <p>FERC står for Frame, Explore, Refine og Commit. Læs mere om hybrid intelligens og FERC på <a href="https://hi-ferc.netlify.app/" target="_blank" rel="noopener">hi-ferc.netlify.app</a>. Tag den opgave, du har med, og gå trinene igennem. Kopiér prompten, og ret det i [klammer] til.</p>
     </div>
     <div class="fg-flow" id="fgFlow"></div>
     <p class="fg-note" id="fgNote"></p>
@@ -217,7 +228,18 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
   <section class="info" aria-label="Før du går i gang">
     <div class="boks"><h2>Sådan vælger du</h2><div class="hylder-oversigt" id="hylderOversigt"></div></div>
     <div class="boks"><h2>Spilleregler for dagen</h2><ul id="regler"></ul></div>
-    <div class="boks"><h2>Den gode prompt: RKMF</h2><div class="rkmf" id="rkmf"></div></div>
+    <div class="boks"><h2>Den gode prompt: RKMF</h2><div class="rkmf" id="rkmf"></div>
+      <details class="frame-ud"><summary>Sådan gør du i FERC: Frame</summary>
+        <p>I FERC er den gode prompt dit første trin, <strong>Frame</strong> (sæt rammen). Du beskriver opgaven, før AI'en laver noget.</p>
+        <ol>
+          <li>Skriv rolle, kontekst, mål og format efter RKMF.</li>
+          <li>Tilføj dine <strong>kriterier</strong>: hvad er et godt resultat? Det ved du fra dit hold, og det ved AI'en ikke.</li>
+          <li>Bed AI'en gentage opgaven med egne ord og stille dig højst 3 spørgsmål, før den går i gang.</li>
+          <li>Bed ikke om det færdige produkt endnu. Næste trin er Explore, hvor du beder om flere bud.</li>
+        </ol>
+        <div class="prompt">Mine kriterier for et godt resultat er: [2–3 kriterier]. Før du laver noget: gentag kort mål, målgruppe og kriterier med dine egne ord, og stil mig højst 3 spørgsmål om det, du mangler.</div>
+        <p><button class="link" data-gaa-ferc>Se alle fire trin under FERC</button></p>
+      </details></div>
   </section>
   <div id="hylder"></div>
   <footer>Bygget på opgavebanken "AI-eftermiddag: Opgavebank i tre niveauer".</footer>
@@ -442,7 +464,7 @@ function gem(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const PIL=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
 
 $("#antalVarer").textContent=`${OPGAVER.length} opgaver`;
-$("#lead").textContent=`${OPGAVER.length} opgaver på tre niveauer. Vælg en opgave, der passer til dit niveau, og gå i gang. Har du din egen opgave med, så start med den og de fire FERC-trin lige nedenfor, og kom herind, når du vil prøve noget nyt.`;
+$("#lead").innerHTML=`Har du din egen opgave med, så start med den og de fire trin under <button data-gaa-ferc>FERC</button> i menuen. Kom tilbage hertil, når du vil prøve noget nyt.`;
 $("#hylderOversigt").innerHTML=NIVEAUER.map(n=>`<div style="--hc:${FARVE[n.n][0]}"><b>${n.n}</b><span><strong>${esc(n.navn)}</strong>: til dig, der ${esc(n.til)}</span><small>${esc(n.tid)} · ${esc(n.output)}</small></div>`).join("")+
   `<p style="margin:6px 0 0;font-size:.9rem">Start på det niveau, hvor du er tryg, og gå et niveau op, når du er færdig. Ret startprompten til dit eget fag, og bed AI om at forbedre resultatet mindst to gange.</p>`;
 $("#regler").innerHTML=SPILLEREGLER.map(r=>`<li>${esc(r)}</li>`).join("");
@@ -453,10 +475,18 @@ $("#fgNote").textContent=FERC_FASER[3].note;
 
 let filter="alle";
 function tegnFaner(){
-  const f=[["alle","Alle"," niveauer",""],...NIVEAUER.map(n=>[String(n.n),String(n.n),"· "+n.navn,FARVE[n.n][0]])];
+  const f=[["alle","Alle"," niveauer",""],...NIVEAUER.map(n=>[String(n.n),String(n.n),"· "+n.navn,FARVE[n.n][0]]),["ferc","FERC","","var(--accent)"]];
   $("#faner").innerHTML=f.map(([k,t,l,c])=>`<button class="fane" data-filter="${k}" aria-pressed="${filter===k}">${c?`<span class="prik" style="background:${c}" aria-hidden="true"></span>`:""}<span>${esc(t)}<span class="lang">${l.startsWith(" ")?esc(l):" "+esc(l)}</span></span></button>`).join("");
 }
-$("#faner").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;tegnFaner();tegnHylder();});
+$("#faner").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;vaelg(b.dataset.filter);});
+function vaelg(f){
+  const fraFerc=filter==="ferc";filter=f;tegnFaner();
+  const ferc=f==="ferc";
+  $("#egen-opgave").hidden=!ferc;$(".info").hidden=ferc;$("#hylder").hidden=ferc;
+  if(!ferc)tegnHylder();
+  if(ferc||fraFerc){const m=document.querySelector("main");const bar=document.querySelector(".bar").offsetHeight;if(m.getBoundingClientRect().top<bar)scrollTo({top:m.getBoundingClientRect().top+scrollY-bar,behavior:"auto"});}
+}
+function gaaTilFerc(){vaelg("ferc");const m=$("#egen-opgave");m.setAttribute("tabindex","-1");m.focus({preventScroll:true});}
 
 function linje(o){
   const [hc,hl]=FARVE[o.n];
@@ -511,7 +541,7 @@ function fercKort(o){
       ${x.s?`<p class="selv"><strong>Det gør du selv:</strong> ${esc(x.s)}</p>`:""}</div>`;};
   return `<details class="ferc-kort"><summary>Gå videre med FERC <small>valgfrit · Explore, Refine og Commit</small></summary>
     <div class="ferc-indhold">
-      <p style="font-size:.92rem">Startprompten ovenfor er dit <strong>Frame</strong>: den sætter rammen. Tilføj gerne dine egne kriterier: "Mine kriterier for et godt resultat er …". Derefter beder du om alternativer, vurderer dem selv og beslutter, hvad du bruger. <a href="#egen-opgave" data-luk-til="egen-opgave">Se de fire trin</a>.</p>
+      <p style="font-size:.92rem">Startprompten ovenfor er dit <strong>Frame</strong>: den sætter rammen. Tilføj gerne dine egne kriterier: "Mine kriterier for et godt resultat er …". Derefter beder du om alternativer, vurderer dem selv og beslutter, hvad du bruger. <a href="#egen-opgave" data-luk-til="egen-opgave">Se de fire trin under FERC</a>.</p>
       ${["E","R","C"].map(fase).join("")}
       <p class="selv"><strong>Commit-note:</strong> Jeg valgte … fordi … Jeg har kontrolleret … Næste gang vil jeg …</p>
     </div></details>`;
@@ -554,7 +584,8 @@ document.addEventListener("click",e=>{
     return;}
   const a=e.target.closest("[data-aabn]");if(a){aabnVare(a.dataset.aabn);return;}
   const c=e.target.closest("[data-kopier]");if(c&&aabenVare){const p=promptsAf(fin(aabenVare))[+c.dataset.kopier];kopier(p.tekst,`${p.navn} er kopieret`);return;}
-  if(e.target.closest("[data-luk-til]")){e.preventDefault();luk();setTimeout(()=>{const m=document.getElementById("egen-opgave");m.setAttribute("tabindex","-1");m.focus({preventScroll:true});const bar=document.querySelector(".bar").offsetHeight;scrollTo({top:m.getBoundingClientRect().top+scrollY-bar-10,behavior:"auto"});},280);return;}
+  if(e.target.closest("[data-luk-til]")){e.preventDefault();luk();setTimeout(gaaTilFerc,280);return;}
+  if(e.target.closest("[data-gaa-ferc]")){e.preventDefault();gaaTilFerc();return;}
   if(e.target.closest("#luk")||e.target.id==="slor"){luk();return;}
 });
 document.addEventListener("keydown",e=>{
@@ -568,7 +599,7 @@ document.addEventListener("keydown",e=>{
   else if(!e.shiftKey&&document.activeElement===sidste){e.preventDefault();forste.focus();}
 });
 
-tegnFaner();tegnHylder();
+tegnFaner();tegnHylder();if(location.hash==="#ferc"||location.hash==="#egen-opgave")vaelg("ferc");
 </script>
 </body>
 </html>
