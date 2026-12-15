@@ -466,7 +466,7 @@ function gem(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const PIL=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
 
 $("#antalVarer").textContent=`${OPGAVER.length} opgaver`;
-$("#lead").innerHTML=`<li>${OPGAVER.length} opgaver på tre niveauer. Vælg en opgave, der passer til dit niveau, og gå i gang.</li><li>Har du din egen opgave med, så start med den og de fire trin under <button data-gaa-ferc>FERC</button> i menuen. Kom tilbage hertil, når du vil prøve noget nyt.</li>`;
+$("#lead").innerHTML=`<li>Har du din egen opgave med, så start med den og de fire trin under <button data-gaa-ferc>FERC</button> i menuen. Kom tilbage hertil, når du vil prøve noget nyt.</li>`;
 $("#hylderOversigt").innerHTML=NIVEAUER.map(n=>`<div style="--hc:${FARVE[n.n][0]}"><b>${n.n}</b><span><strong>${esc(n.navn)}</strong>: til dig, der ${esc(n.til)}</span><small>${esc(n.tid)} · ${esc(n.output)}</small></div>`).join("")+
   `<p style="margin:6px 0 0;font-size:.9rem">Start på det niveau, hvor du er tryg, og gå et niveau op, når du er færdig. Ret startprompten til dit eget fag, og bed AI om at forbedre resultatet mindst to gange.</p>`;
 $("#regler").innerHTML=SPILLEREGLER.map(r=>`<li>${esc(r)}</li>`).join("");
