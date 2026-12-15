@@ -52,7 +52,9 @@ h1{font-size:clamp(2.6rem,11vw,6rem);line-height:.92;text-transform:uppercase}
 .stempel{display:inline-flex;border:2px solid var(--fg);font-family:var(--mono);font-size:.85rem;font-weight:700;justify-self:start;flex-wrap:wrap}
 .stempel span{padding:6px 10px;border-right:2px solid var(--fg)}
 .stempel span:last-child{border-right:0;background:var(--accent);color:var(--on-accent)}
-.lead{max-width:62ch;color:var(--muted);margin:0;font-size:1.05rem;padding-left:1.2em;display:grid;gap:4px}
+.lead{color:var(--muted);margin:0;font-size:1.05rem;padding:0;list-style:none;display:grid;gap:6px}
+.lead li{position:relative;padding-left:22px;text-wrap:pretty}
+.lead li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--accent)}
 .lead button{all:unset;cursor:pointer;font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .lead button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .frame-ud{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
