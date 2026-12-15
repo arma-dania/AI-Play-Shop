@@ -149,12 +149,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-40px);background:var(--fg);color:var(--bg);padding:10px 16px;font-weight:600;z-index:60;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
 .toast.vis{opacity:1;transform:translate(-50%,0)}
 
-.afrunding{margin:40px 0 30px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:860px){.afrunding{grid-template-columns:1fr 1fr}}
-.afrunding .boks p{margin:0 0 10px}
-.tjek{list-style:none;padding:0!important}
-.tjek li{display:flex;gap:10px;align-items:flex-start}
-.tjek input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+/* FERC: guide til egen opgave og opfølgning på hvert kort */
+.ferc-guide{scroll-margin-top:76px;margin:26px 0 8px;background:var(--surface);border:1.5px solid var(--fg);padding:20px;--hc:var(--accent);--hl:var(--bg)}
+.fg-hoved{display:grid;gap:8px;margin-bottom:16px;max-width:80ch}
+.fg-hoved h2{font-size:clamp(1.4rem,3.6vw,1.9rem)}
+.fg-hoved p{margin:0;color:var(--muted)}
+.fg-flow{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.fase{position:relative;border-top:4px solid var(--accent);background:var(--bg);padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.fase .bog{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:2.4rem;line-height:.9;color:var(--accent)}
+.fase h3{font-size:1.15rem}
+.fase h3 small{font-family:var(--body);font-weight:600;font-size:.85rem;color:var(--muted)}
+.fase p{margin:0;font-size:.92rem}
+.fase .prompt{font-size:.86rem;padding:10px;background:var(--surface)}
+.fase .btn{justify-self:start;min-height:40px;padding:7px 12px;font-size:.86rem}
+.fase:nth-child(-n+3)::after{content:"↓";position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);font-weight:900;color:var(--accent);font-size:1.1rem;line-height:1}
+.loekke{border:1.5px dashed var(--accent);padding:8px 12px;font-size:.9rem;font-weight:600;display:flex;gap:8px;align-items:center}
+.loekke span{font-size:1.3rem;color:var(--accent);line-height:1}
+.fg-note{margin:14px 0 0;font-size:.92rem;background:var(--bg);border-left:4px solid var(--accent);padding:10px 14px}
+.fg-kilde{margin:10px 0 0;font-size:.82rem;color:var(--muted)}
+@media (min-width:980px){
+  .fg-flow{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:26px;row-gap:12px}
+  .fase{grid-row:1}
+  .fase:nth-child(-n+3)::after{content:"→";left:auto;right:-21px;bottom:auto;top:16px;transform:none}
+  .loekke{grid-row:2;grid-column:2 / 4;justify-content:center}
+}
+.ferc-kort{border:1.5px solid var(--hc);background:var(--surface)}
+.ferc-kort summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:700;display:flex;gap:10px;align-items:center;list-style:none}
+.ferc-kort summary::-webkit-details-marker{display:none}
+.ferc-kort summary::before{content:"+";font-family:var(--mono);font-weight:700;color:var(--hc);width:1ch}
+.ferc-kort[open] summary::before{content:"–"}
+.ferc-kort summary small{font-weight:500;color:var(--muted);font-size:.85rem}
+.ferc-indhold{padding:0 14px 14px;display:grid;gap:14px}
+.ferc-fase{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.ferc-fase h4{margin:0;font-size:.98rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ferc-fase h4 b{font-family:var(--display);font-size:1.25rem;color:var(--hc)}
+.ferc-fase h4 small{font-weight:500;color:var(--muted)}
+.selv{font-size:.92rem;background:var(--hl);padding:8px 12px;margin:0}
 footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -162,7 +192,7 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 <body>
 <div class="wrap"><header class="top">
   <div class="katalog-hoved">
-    <div class="kat-linje"><span>Katalog nr. 1 · AI-eftermiddag</span><span>Markedsføringsøkonom og Serviceøkonom · Dania</span></div>
+    <div class="kat-linje"><span>Katalog nr. 1 · AI-formiddag</span><span>Markedsføringsøkonom og Serviceøkonom · Dania</span></div>
     <h1>AI play shop</h1>
     <div class="stempel"><span id="antalVarer">18 opgaver</span><span>3 niveauer</span></div>
     <p class="lead" id="lead"></p>
@@ -174,19 +204,23 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
 </nav>
 
 <main class="wrap">
+  <section class="ferc-guide" id="egen-opgave" aria-labelledby="fgTitel">
+    <div class="fg-hoved">
+      <span class="etiket" style="color:var(--accent)">Start her · din egen opgave</span>
+      <h2 id="fgTitel">Arbejd med AI i fire trin: FERC</h2>
+      <p>FERC står for Frame, Explore, Refine og Commit. Modellen er udviklet ved Center for Hybrid Intelligence på Aarhus Universitet. Pointen er, at du sætter målet, vurderer og beslutter, mens AI'en kommer med forslag. Tag den opgave, du har med, og gå trinene igennem. Kopiér prompten, og ret det i [klammer] til.</p>
+    </div>
+    <div class="fg-flow" id="fgFlow"></div>
+    <p class="fg-note" id="fgNote"></p>
+    <p class="fg-kilde">Kilde: Sherson, Rafner m.fl. (2026): <a href="https://hi-infinity.ai/ferc" target="_blank" rel="noopener">The FERC Framework</a>, Center for Hybrid Intelligence, Aarhus Universitet. De danske gloser er vores egne.</p>
+  </section>
   <section class="info" aria-label="Før du går i gang">
     <div class="boks"><h2>Sådan vælger du</h2><div class="hylder-oversigt" id="hylderOversigt"></div></div>
     <div class="boks"><h2>Spilleregler for dagen</h2><ul id="regler"></ul></div>
     <div class="boks"><h2>Den gode prompt: RKMF</h2><div class="rkmf" id="rkmf"></div></div>
   </section>
   <div id="hylder"></div>
-  <section class="afrunding" aria-label="Afrunding">
-    <div class="boks"><h2>Afrunding</h2>
-      <p>De sidste 30 minutter deler vi: hver viser ét resultat og én prompt, der virkede, på højst 2 minutter. De bedste prompts samles i et fælles dokument.</p>
-      <ul id="opsamling"></ul></div>
-    <div class="boks"><h2>Facilitatorens tjekliste</h2><ul class="tjek" id="tjekliste"></ul></div>
-  </section>
-  <footer>Bygget på opgavebanken "AI-eftermiddag: Opgavebank i tre niveauer". Tjeklisten huskes kun i din egen browser.</footer>
+  <footer>Bygget på opgavebanken "AI-eftermiddag: Opgavebank i tre niveauer".</footer>
 </main>
 
 <div class="slor" id="slor"></div>
@@ -308,6 +342,81 @@ const OPGAVER = [
    videre:"Lad de studerende spille casen i grupper og forsvare deres valg i plenum."}
 ];
 
+// FERC (Frame – Explore – Refine – Commit), Jacob Sherson m.fl., Center for Hybrid Intelligence, Aarhus Universitet.
+// Startprompten på hvert kort er Frame. Her er opfølgningen: p = prompt til AI'en, s = det gør du selv.
+const FERC_FASER = [
+  {k:"F", navn:"Frame", da:"sæt rammen",
+   goer:"Beskriv opgaven, målgruppen og hvad et godt resultat er, før AI'en laver noget. Kriterierne kommer fra din erfaring med holdet, og det er netop den viden, AI'en ikke har.",
+   p:"Jeg er underviser på [uddannelse, semester] og skal lave [opgave, f.eks. en case, en plan eller en quiz] om [emne]. Målgruppen er [hold og forudsætninger]. Et godt resultat er: [2–3 kriterier, f.eks. kan løses på 45 min, tallene hænger sammen]. Før du laver noget: gentag kort mål, målgruppe og kriterier med dine egne ord, og stil mig højst 3 spørgsmål om det, du mangler."},
+  {k:"E", navn:"Explore", da:"udforsk",
+   goer:"Bed om flere forskellige bud i stedet for ét færdigt svar. Det er lettere at vurdere ved at sammenligne, og fejl bliver fanget i skitsen.",
+   p:"Lav ikke den færdige version endnu. Giv mig 3 forskellige bud på [det centrale valg, f.eks. opbygning, vinkel eller form], hver på 3–5 linjer, og skriv for hvert bud, hvad det er stærkt og svagt til."},
+  {k:"R", navn:"Refine", da:"forfin",
+   goer:"Skriv først din egen vurdering: hvad virker, hvad mangler, hvad er forkert. Bed derefter AI'en kritisere og forbedre. Det, sammenligningen lærte dig, bliver et nyt krav til næste runde.",
+   p:"Jeg vælger [bud], fordi [begrundelse]. Fra [andet bud] vil jeg beholde [element]. Det, der mangler, er [mangel]. Nyt krav: [krav]. Peg selv på de svageste steder i dit bud, og giv mig 2 nye versioner ud fra de opdaterede krav."},
+  {k:"C", navn:"Commit", da:"beslut",
+   goer:"Du beslutter, hvad du bruger, og står inde for det. Tjek fagligheden, og skriv kort, hvad du valgte og hvorfor.",
+   p:"Lav den endelige version af [bud]. Skriv derunder en liste over de faglige påstande, tal og kilder, jeg selv skal kontrollere, før jeg bruger den.",
+   note:"Commit-note, som du skriver selv: Jeg valgte … fordi … Jeg har kontrolleret … Næste gang vil jeg …"}
+];
+
+const FERC = {
+  "1.1":{E:{p:"Du har lavet én plan. Giv mig nu 3 forskellige grundstrukturer for samme time, f.eks. case først, teori først og værksted, på 3–4 linjer hver. Skriv for hver, hvad den er stærk og svag til på mit hold."},
+         R:{s:"Skriv først selv, hvad du kan lide og ikke kan lide ved strukturerne.",p:"Jeg vælger struktur [B], fordi […]. Åbningen fra [A] er bedre. Mit hold plejer at gå i stå ved […], så læg et skift der. Lav nu den fulde plan som tabel med tid, aktivitet, arbejdsform og materialer. Markér de 2 steder, hvor du er mest usikker på, om tiden holder."},
+         C:{p:"Lav den endelige plan og en liste over alt, jeg skal forberede eller booke.",s:"Ret tabellen til, og skriv din Commit-note. Efter timen kan du skrive: \"Her er, hvad der skete: […]. Hvad ville du ændre til næste hold?\""}},
+  "1.2":{E:{p:"Lav 5 ekstra spørgsmål om samme emne, så jeg har 15 at vælge imellem. Skriv for hver forkert svarmulighed i alle 15, hvilken misforståelse den tester. Vis det som en tabel uden GIFT-kode."},
+         R:{p:"Jeg beholder nr. […]. Nr. […] tester udenadslære, ikke forståelse; omskriv dem, så de studerende skal anvende begrebet. Mine studerende tror ofte, at [egen erfaring]; lav et spørgsmål, der afslører det."},
+         C:{p:"Sæt de 10 spørgsmål, jeg har valgt, op i GIFT-format med feedback til hvert svar. Tegnene ~ = # { } : skal escapes med \\ foran i spørgsmål, svar og feedback. Skriv beregninger med ord som \"giver\" i stedet for =. Vis koden i en kodeblok.",s:"Importér først i en tom spørgsmålskategori i Moodle, og tag quizzen selv."}},
+  "1.3":{E:{p:"Før du retter casen: giv mig 3 forskellige vinkler på samme virksomhed og problem, f.eks. set fra ledelsen, fra kunderne og fra økonomien, på 3 linjer hver. Skriv, hvilke af mine læringsmål hver vinkel rammer bedst."},
+         R:{p:"Jeg vælger vinkel […]. Skriv casen om ud fra den. Vis derefter, hvordan nøgletallene er regnet, så jeg kan kontrollere dem, og giv mig 8 mulige arbejdsspørgsmål på forskellige taksonomiske niveauer. Jeg vælger 5."},
+         C:{p:"Lav en lærervejledning til de 5 spørgsmål, jeg valgte, og markér, hvor der er flere forsvarlige svar.",s:"Regn selv ét af svarene igennem, før casen bruges."}},
+  "1.4":{E:{p:"Mine studerende forveksler ofte [begreb] med […]. Giv mig 2 nye forklaringer, der tager fat i netop den forveksling. Markér, hvis noget i dine forklaringer er en forenkling, der kan give problemer senere i uddannelsen."},
+         R:{p:"Forklaring [2] er fagligt upræcis, fordi […]. Analogi [3] virker, men holder ikke ved […]. Ret dem, og giv mig 2 nye analogier, der også dækker […].",s:"Variant til holdet: bed AI'en skrive en forklaring med én skjult misforståelse, som de studerende skal finde og rette."},
+         C:{s:"Skriv din egen forklaring med det bedste fra buddene, og brug de tre diagnostiske spørgsmål som exit-billet. Det er dig, der er fagautoriteten, ikke AI'en."}},
+  "1.5":{E:{p:"Giv 2 versioner af hvert mål: en meget konkret med et eksempel fra [fag] og en kortere til Moodle-forsiden. Vis i en tabel: oprindeligt mål, din omskrivning, og hvilket verbum du har oversat til hvad."},
+         R:{s:"Hold omskrivningen op mod studieordningen: er \"analysere\" blevet til \"kende\"?",p:"Mål [3] er blevet lettere end i studieordningen. Ret det, så den studerende kan se, at de skal […]. Behold målenes niveau og verberne."},
+         C:{s:"Læg den endelige tekst og tjeklisten i Moodle. Lad gerne holdet selv vurdere, om omskrivningen giver mening."}},
+  "1.6":{E:{p:"Foreslå 3 måder at vise modellen på, f.eks. tragt, tidslinje eller trappe, og sig, hvad hver form får de studerende til at tro om modellen."},
+         R:{s:"Tjek, at AI'en ikke har opfundet et ekstra trin for at nå op på 4–6.",p:"Jeg vælger [form], fordi […]. Brug præcis modellens egne trin i den rækkefølge, de har i [lærebog eller kilde], og tilføj ingen. Skriv teksten om til den form, og byg infografikken som én side i HTML. Vis hele koden her i chatten."},
+         C:{s:"Tjek stavning og faglighed, gem som PNG eller PDF, og skriv din Commit-note."}},
+  "2.1":{E:{p:"Lav ikke den fulde plan endnu. Giv mig 3 forskellige skitser af dagen på 5–6 linjer hver, f.eks. en casekonkurrence, et værksted og et rollespil."},
+         R:{s:"Skriv dine egne bekymringer, før du beder AI'en om at kritisere planen. Det er din vurdering, der styrer næste runde.",p:"Jeg vælger skitse […], fordi […]. Fra […] vil jeg beholde […]. Her er mine 3 bekymringer: […]. Lav nu planen med tider, arbejdsformer, materialer og en opgavebeskrivelse til de studerende, og sig, hvor du er enig og uenig i mine bekymringer."},
+         C:{p:"Lav den endelige plan og en tjekliste over alt, jeg skal booke eller forberede.",s:"Del planen og din Commit-note med de kolleger, der skal undervise på dagen."}},
+  "2.2":{E:{p:"Giv mig 2 forskellige sæt anvendelsesspørgsmål: ét bygget på casen […] og ét på de studerendes eget praktiksted. Brug kun de vedhæftede materialer, og skriv [IKKE I MATERIALET], hvis et svar kræver viden udefra."},
+         R:{s:"Slå 3 af kildehenvisningerne efter i materialet.",p:"Henvisning […] er forkert. Kontrollér alle henvisninger igen, og fjern spørgsmål, du ikke kan finde belæg for i materialet."},
+         C:{s:"Vælg det endelige sæt, og beslut, om det skal i Moodle, NotebookLM eller på papir."}},
+  "2.3":{E:{p:"Giv mig 2 andre bud på 4–5 kriterier: ét bygget op om læringsmålene og ét om opgavens dele. Kriterierne skal kunne skelnes fra hinanden, så samme fejl ikke trækker ned to steder."},
+         R:{s:"Bedøm selv den fiktive besvarelse med rubricen, før du læser AI'ens vurdering.",p:"Her er min vurdering af besvarelsen: […]. Sammenlign med din, og vis, hvor vi er uenige. Hvilke niveaubeskrivelser i rubricen er for uklare?"},
+         C:{s:"Ret de uklare niveaubeskrivelser, og læg rubricen i Moodle som bedømmelsesvejledning."}},
+  "2.4":{E:{p:"Før jeg bruger datasættet: foreslå 3 forskellige sæt mønstre, der passer til læringsmålet […], fra let til svært at finde. Hvert mønster skal have de kolonner, det kræver, f.eks. leveringstid (dage)."},
+         R:{s:"Lav selv de pivottabeller, lærerversionen anviser, og se, om mønstrene kan findes.",p:"Mønsteret om […] er for svagt til at ses; gør forskellen større. Mønsteret om […] er for tydeligt. Læg lidt støj ind, så mønstrene ikke er perfekte, og lever en ny fil."},
+         C:{p:"Lav 5 opgaver til datasættet, der passer til de mønstre, jeg nu har kontrolleret."}},
+  "2.5":{E:{p:"Lav 3 versioner af personen: let, middel og svær, så de studerende kan vælge niveau. Tilføj i alle tre: Bliv i rollen hele tiden. Hjælp mig ikke, og foreslå ikke, hvad jeg skal svare."},
+         R:{s:"Spil samtalen igennem to gange: én gang som en svag og én gang som en stærk studerende.",p:"Personen faldt til ro for hurtigt, da jeg […]. Feedbacken roste […], selv om det var forkert i forhold til [model]. Giv feedback på hvert trin i modellen med et citat fra samtalen. Ret instruktionen."},
+         C:{s:"Godkend instruktionsprompten, og beslut, hvordan de studerende afleverer deres refleksion. Bed dem bruge ChatGPT eller Claude eller se bort fra Copilots svarforslag, som kan afsløre de gode svar."}},
+  "2.6":{E:{valgfri:true,p:"Giv mig 2 forskellige resuméer: ét til de studerende før timen og ét til repetition før eksamen."},
+         R:{s:"Lyt til de steder, der er markeret [?], og til 2–3 af rettelserne. Skriv så: \"[…] skal hedde […]. Ret det overalt.\"",p:"Lav en liste over alle fagord og tal, du har rettet, med den oprindelige og den nye form."},
+         C:{s:"Godkend teksten, før den deles, og slet optagelsen, hvis andre end taleren kan høres."}},
+  "3.1":{E:{p:"Før du bygger videre: foreslå 3 måder at sætte siden op på til undervisning, f.eks. fri leg, sammenlign to lån eller guidet opgave, og sig, hvilken læring hver understøtter. Lad også brugeren vælge månedlige eller kvartalsvise terminer."},
+         R:{s:"Test med et kendt eksempel: 1.000.000 kr., 4 % årlig rente, 30 år og månedlige terminer giver en annuitetsydelse på ca. 4.774 kr.",p:"Ved […] får jeg […], men siden viser […]. Find fejlen, og vis formlerne for annuitets- og serielån under beregneren, så de studerende kan regne efter."},
+         C:{p:"Tilføj 3 opgaver, hvor de studerende skal bruge beregneren til at sammenligne lånetyperne.",s:"Løs opgaverne selv, før du deler siden."}},
+  "3.2":{E:{p:"Giv mig 2 forskellige didaktiske versioner: én hvor de studerende frit eksperimenterer, og én med en udfordring i 3 trin, hvor markeringen af den optimale pris først kommer til sidst. Vis afsætningsfunktionen q = a – b · p på siden."},
+         R:{s:"Kontrollér den optimale pris i hånden: med lineær efterspørgsel er p* = (a/b + VE) / 2, hvor VE er de variable enhedsomkostninger.",p:"Ved a = […], b = […] og VE = […] burde den optimale pris være […], men siden viser […]. Ret det. Al tekst skal have tydelig kontrast, også i mørk tilstand."},
+         C:{s:"Test siden i lys og mørk tilstand og på mobil, før du deler den."}},
+  "3.3":{E:{p:"Lav 8 forslag til gåder om [emne] af forskellig type (beregning, begreb, model, case) som en tabel med gåde og kode. Hver kode skal være svaret på gåden og må ikke kunne gættes ud fra rummets nummer."},
+         R:{p:"Jeg vælger gåde […]. Gåde […] kan løses ved at gætte, og gåde […] er fagligt upræcis, fordi […]. Lav 2 alternativer til hver."},
+         C:{p:"Byg siden om med de 5 gåder, jeg har godkendt.",s:"Spil hele spillet igennem, og tag tid."}},
+  "3.4":{E:{p:"Foreslå 3 visuelle metaforer for [emne], f.eks. søjler, der vokser, en snebold eller en tidslinje, og sig, hvad hver fremhæver. Her er mit manuskript med 5 trin: [trin 1–5]. Følg det, og ændr ikke de faglige formuleringer."},
+         R:{p:"Jeg vælger [metafor]. Trin [3] går for hurtigt, og tallene i trin [4] stemmer ikke med mit manuskript. Ret dem."},
+         C:{s:"Tjek alle tal mod dit manuskript, og beslut, om animationen skal ligge på forløbets website (opgave 3.5)."}},
+  "3.5":{E:{p:"Før du bygger videre: giv mig 3 forskellige måder at strukturere siden på, f.eks. efter uger, efter emner eller efter opgaver, og sig, hvem hver struktur passer til. Mine kriterier: de studerende skal kunne finde dagens opgave på under 10 sekunder, og siden skal kunne læses på en mobil."},
+         R:{s:"Brug den efter hvert afsnit, og gennemgå alle [TJEK]-markører.",p:"Det virker: […]. Det skal ændres: […]. Fra nu af gælder også: [nyt krav]. Vis hele HTML-koden her i chatten."},
+         C:{s:"Publicér, og skriv en Commit-note om de valg, kolleger skal kende, hvis de genbruger siden som skabelon."}},
+  "3.6":{E:{p:"Lav 2 alternative sæt beslutninger, ét med fokus på [pris] og ét på [service], som en tabel med valgmuligheder og deres virkning på nøgletallene. Hvert valg skal kunne forsvares fagligt, og der må ikke være ét oplagt rigtigt svar."},
+         R:{p:"Jeg vælger sættet med […]. Konsekvensen af valg [2b] er fagligt urimelig, fordi […]. Justér nøgletallene, så […], og byg siden om."},
+         C:{s:"Spil mindst tre veje igennem, og skriv feedbackteksten til slutskærmen med dine egne ord."}}
+};
+
 const SPILLEREGLER = [
   "Brug aldrig navne, CPR-numre, karakterer eller besvarelser fra rigtige studerende. Lav fiktive eksempler i stedet.",
   "Brug Danias Copilot, hvis du arbejder med interne dokumenter, der ikke er offentlige.",
@@ -319,15 +428,6 @@ const RKMF = [
   ["K","Kontekst","hold, semester, forudsætninger"],
   ["M","Mål","hvad skal de studerende kunne bagefter"],
   ["F","Format","længde, opbygning, filtype"]
-];
-const OPSAMLING = ["Hvad lavede du, som du vil bruge i din undervisning inden for de næste 2 uger?","Hvor tog AI fejl, og hvordan opdagede du det?","Hvad vil du lære næste gang?"];
-const TJEKLISTE = [
-  "Alle har login til mindst ét værktøj inden dagen (tjek især Copilot-adgang via Dania)",
-  "Siden er delt, så alle kan åbne den fra start",
-  "Erfarne kolleger er udpeget som \"hjælpere\" ved bordene på niveau 1",
-  "Et fælles sted til at dele prompts og resultater er oprettet",
-  "Tid til pause og til at skifte opgave er lagt ind i programmet",
-  "Opfølgning er aftalt, f.eks. en kort runde på næste teammøde"
 ];
 
 </script>
@@ -342,15 +442,14 @@ function gem(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const PIL=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
 
 $("#antalVarer").textContent=`${OPGAVER.length} opgaver`;
-$("#lead").textContent=`${OPGAVER.length} opgaver på tre niveauer. Vælg en opgave, der passer til dit niveau, og gå i gang. Har du din egen opgave med, så start med den, og kom herind, når du vil prøve noget nyt.`;
+$("#lead").textContent=`${OPGAVER.length} opgaver på tre niveauer. Vælg en opgave, der passer til dit niveau, og gå i gang. Har du din egen opgave med, så start med den og de fire FERC-trin lige nedenfor, og kom herind, når du vil prøve noget nyt.`;
 $("#hylderOversigt").innerHTML=NIVEAUER.map(n=>`<div style="--hc:${FARVE[n.n][0]}"><b>${n.n}</b><span><strong>${esc(n.navn)}</strong>: til dig, der ${esc(n.til)}</span><small>${esc(n.tid)} · ${esc(n.output)}</small></div>`).join("")+
   `<p style="margin:6px 0 0;font-size:.9rem">Start på det niveau, hvor du er tryg, og gå et niveau op, når du er færdig. Ret startprompten til dit eget fag, og bed AI om at forbedre resultatet mindst to gange.</p>`;
 $("#regler").innerHTML=SPILLEREGLER.map(r=>`<li>${esc(r)}</li>`).join("");
 $("#rkmf").innerHTML=RKMF.map(([b,o,f])=>`<div><b>${esc(b)}</b><strong>${esc(o)}</strong><span>${esc(f)}</span></div>`).join("");
-$("#opsamling").innerHTML=OPSAMLING.map(r=>`<li>${esc(r)}</li>`).join("");
-let tjek=hent("aiplayshop-a.tjek",[]);
-$("#tjekliste").innerHTML=TJEKLISTE.map((t,i)=>`<li><input type="checkbox" id="tj${i}" ${tjek.includes(i)?"checked":""}><label for="tj${i}">${esc(t)}</label></li>`).join("");
-$("#tjekliste").addEventListener("change",e=>{const i=+e.target.id.slice(2);tjek=e.target.checked?[...new Set([...tjek,i])]:tjek.filter(x=>x!==i);gem("aiplayshop-a.tjek",tjek);});
+$("#fgFlow").innerHTML=FERC_FASER.map((f,i)=>`<div class="fase"><span class="bog" aria-hidden="true">${f.k}</span><h3>${esc(f.navn)} <small>${esc(f.da)}</small></h3><p>${esc(f.goer)}</p><div class="prompt">${esc(f.p)}</div><button class="btn" data-fkopi="guide:${i}" aria-label="Kopiér prompten til ${esc(f.navn)}">Kopiér prompt</button></div>`).join("")+
+  `<div class="loekke"><span aria-hidden="true">↺</span>Gentag Explore og Refine, til du kan pege på den version, du vil stå inde for.</div>`;
+$("#fgNote").textContent=FERC_FASER[3].note;
 
 let filter="alle";
 function tegnFaner(){
@@ -399,7 +498,23 @@ function tegnVare(id){
     <p style="font-size:.85rem;color:var(--muted);margin-top:-8px">Udskift det i [klammer] med dit eget fag og hold.</p>
     ${o.eksempel?`<p><a class="eksempel" href="${esc(o.eksempel.url)}" target="_blank" rel="noopener">${esc(o.eksempel.tekst)} ${PIL}</a></p>`:""}
     ${o.tip?`<p class="tip" style="margin:0"><strong>Godt at vide:</strong> ${esc(o.tip)}</p>`:""}
+    ${fercKort(o)}
     <div class="videre"><strong>Videre:</strong> ${videre}</div>`;
+}
+const FASENAVN={E:"Explore",R:"Refine",C:"Commit"},FASEDA={E:"udforsk",R:"forfin",C:"beslut"};
+function fercKort(o){
+  const f=FERC[o.id];if(!f)return "";
+  const fase=k=>{const x=f[k];if(!x)return "";
+    return `<div class="ferc-fase"><h4><b>${k}</b>${FASENAVN[k]} <small>${FASEDA[k]}${x.valgfri?" · valgfri her":""}</small></h4>
+      ${x.valgfri?`<p class="selv">Der er ikke mange gode måder at rense en tekst på, så du kan springe Explore bevidst over.</p>`:""}
+      ${x.p?`<div class="prompt">${esc(x.p)}</div><button class="btn" style="justify-self:start" data-fkopi="${o.id}:${k}" aria-label="Kopiér prompten til ${FASENAVN[k]}">Kopiér prompt</button>`:""}
+      ${x.s?`<p class="selv"><strong>Det gør du selv:</strong> ${esc(x.s)}</p>`:""}</div>`;};
+  return `<details class="ferc-kort"><summary>Gå videre med FERC <small>valgfrit · Explore, Refine og Commit</small></summary>
+    <div class="ferc-indhold">
+      <p style="font-size:.92rem">Startprompten ovenfor er dit <strong>Frame</strong>: den sætter rammen. Tilføj gerne dine egne kriterier: "Mine kriterier for et godt resultat er …". Derefter beder du om alternativer, vurderer dem selv og beslutter, hvad du bruger. <a href="#egen-opgave" data-luk-til="egen-opgave">Se de fire trin</a>.</p>
+      ${["E","R","C"].map(fase).join("")}
+      <p class="selv"><strong>Commit-note:</strong> Jeg valgte … fordi … Jeg har kontrolleret … Næste gang vil jeg …</p>
+    </div></details>`;
 }
 let aabenVare=null,sidstFokus=null;
 function saetInert(on){document.querySelectorAll("body > .wrap, body > .bar, body > main").forEach(el=>{el.inert=on;});}
@@ -432,15 +547,21 @@ async function kopier(tekst,besked){
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("vis");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("vis"),2200);}
 
 document.addEventListener("click",e=>{
+  const fk=e.target.closest("[data-fkopi]");
+  if(fk){const [a,b]=fk.dataset.fkopi.split(":");
+    if(a==="guide"){const f=FERC_FASER[+b];kopier(f.p,`Prompten til ${f.navn} er kopieret`);}
+    else if(FERC[a]&&FERC[a][b]){kopier(FERC[a][b].p,`Prompten til ${FASENAVN[b]} er kopieret`);}
+    return;}
   const a=e.target.closest("[data-aabn]");if(a){aabnVare(a.dataset.aabn);return;}
   const c=e.target.closest("[data-kopier]");if(c&&aabenVare){const p=promptsAf(fin(aabenVare))[+c.dataset.kopier];kopier(p.tekst,`${p.navn} er kopieret`);return;}
+  if(e.target.closest("[data-luk-til]")){e.preventDefault();luk();setTimeout(()=>{const m=document.getElementById("egen-opgave");m.setAttribute("tabindex","-1");m.focus({preventScroll:true});const bar=document.querySelector(".bar").offsetHeight;scrollTo({top:m.getBoundingClientRect().top+scrollY-bar-10,behavior:"auto"});},280);return;}
   if(e.target.closest("#luk")||e.target.id==="slor"){luk();return;}
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){luk();return;}
   if(e.key!=="Tab"||!aabenVare)return;
   const ark=$("#vareArk");
-  const f=[...ark.querySelectorAll("button,a[href]")].filter(x=>!x.disabled&&x.offsetParent);
+  const f=[...ark.querySelectorAll("button,a[href],summary")].filter(x=>!x.disabled&&x.offsetParent);
   if(!f.length)return;const forste=f[0],sidste=f[f.length-1];
   if(!ark.contains(document.activeElement)){e.preventDefault();forste.focus();}
   else if(e.shiftKey&&document.activeElement===forste){e.preventDefault();sidste.focus();}
