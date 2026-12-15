@@ -149,12 +149,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-40px);background:var(--fg);color:var(--bg);padding:10px 16px;font-weight:600;z-index:60;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
 .toast.vis{opacity:1;transform:translate(-50%,0)}
 
-.afrunding{margin:40px 0 30px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:860px){.afrunding{grid-template-columns:1fr 1fr}}
-.afrunding .boks p{margin:0 0 10px}
-.tjek{list-style:none;padding:0!important}
-.tjek li{display:flex;gap:10px;align-items:flex-start}
-.tjek input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
 /* FERC: guide til egen opgave og opfølgning på hvert kort */
 .ferc-guide{scroll-margin-top:76px;margin:26px 0 8px;background:var(--surface);border:1.5px solid var(--fg);padding:20px;--hc:var(--accent);--hl:var(--bg)}
 .fg-hoved{display:grid;gap:8px;margin-bottom:16px;max-width:80ch}
@@ -226,13 +220,7 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
     <div class="boks"><h2>Den gode prompt: RKMF</h2><div class="rkmf" id="rkmf"></div></div>
   </section>
   <div id="hylder"></div>
-  <section class="afrunding" aria-label="Afrunding">
-    <div class="boks"><h2>Afrunding</h2>
-      <p>De sidste 20 minutter er en fælles Commit-runde: hver deler én ting, de tager med, og én prompt, der virkede, på højst 2 minutter. De bedste prompts samles i et fælles dokument.</p>
-      <ul id="opsamling"></ul></div>
-    <div class="boks"><h2>Facilitatorens tjekliste</h2><ul class="tjek" id="tjekliste"></ul></div>
-  </section>
-  <footer>Bygget på opgavebanken "AI-eftermiddag: Opgavebank i tre niveauer". Tjeklisten huskes kun i din egen browser.</footer>
+  <footer>Bygget på opgavebanken "AI-eftermiddag: Opgavebank i tre niveauer".</footer>
 </main>
 
 <div class="slor" id="slor"></div>
@@ -441,15 +429,6 @@ const RKMF = [
   ["M","Mål","hvad skal de studerende kunne bagefter"],
   ["F","Format","længde, opbygning, filtype"]
 ];
-const OPSAMLING = ["Hvilke kriterier satte du selv? (Frame)","Hvilke alternativer fik du, og hvad valgte du fra? (Explore og Refine)","Hvad står du inde for, og hvad tjekkede du? (Commit)","Hvad vil du bruge i din undervisning inden for de næste 2 uger?"];
-const TJEKLISTE = [
-  "Alle har login til mindst ét værktøj inden dagen (tjek især Copilot-adgang via Dania)",
-  "Siden er delt, så alle kan åbne den fra start",
-  "Erfarne kolleger er udpeget som \"hjælpere\" ved bordene på niveau 1",
-  "Et fælles sted til at dele prompts og resultater er oprettet",
-  "Tid til pause og til at skifte opgave er lagt ind i programmet",
-  "Opfølgning er aftalt, f.eks. en kort runde på næste teammøde"
-];
 
 </script>
 <script>
@@ -468,13 +447,9 @@ $("#hylderOversigt").innerHTML=NIVEAUER.map(n=>`<div style="--hc:${FARVE[n.n][0]
   `<p style="margin:6px 0 0;font-size:.9rem">Start på det niveau, hvor du er tryg, og gå et niveau op, når du er færdig. Ret startprompten til dit eget fag, og bed AI om at forbedre resultatet mindst to gange.</p>`;
 $("#regler").innerHTML=SPILLEREGLER.map(r=>`<li>${esc(r)}</li>`).join("");
 $("#rkmf").innerHTML=RKMF.map(([b,o,f])=>`<div><b>${esc(b)}</b><strong>${esc(o)}</strong><span>${esc(f)}</span></div>`).join("");
-$("#opsamling").innerHTML=OPSAMLING.map(r=>`<li>${esc(r)}</li>`).join("");
 $("#fgFlow").innerHTML=FERC_FASER.map((f,i)=>`<div class="fase"><span class="bog" aria-hidden="true">${f.k}</span><h3>${esc(f.navn)} <small>${esc(f.da)}</small></h3><p>${esc(f.goer)}</p><div class="prompt">${esc(f.p)}</div><button class="btn" data-fkopi="guide:${i}" aria-label="Kopiér prompten til ${esc(f.navn)}">Kopiér prompt</button></div>`).join("")+
   `<div class="loekke"><span aria-hidden="true">↺</span>Gentag Explore og Refine, til du kan pege på den version, du vil stå inde for.</div>`;
 $("#fgNote").textContent=FERC_FASER[3].note;
-let tjek=hent("aiplayshop-a.tjek",[]);
-$("#tjekliste").innerHTML=TJEKLISTE.map((t,i)=>`<li><input type="checkbox" id="tj${i}" ${tjek.includes(i)?"checked":""}><label for="tj${i}">${esc(t)}</label></li>`).join("");
-$("#tjekliste").addEventListener("change",e=>{const i=+e.target.id.slice(2);tjek=e.target.checked?[...new Set([...tjek,i])]:tjek.filter(x=>x!==i);gem("aiplayshop-a.tjek",tjek);});
 
 let filter="alle";
 function tegnFaner(){
